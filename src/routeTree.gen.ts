@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SpecialsRouteImport } from './routes/specials'
+import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as GolfShopRouteImport } from './routes/golf-shop'
 import { Route as FunctionsRouteImport } from './routes/functions'
 import { Route as ExploreRouteImport } from './routes/explore'
@@ -20,6 +21,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SpecialsRoute = SpecialsRouteImport.update({
   id: '/specials',
   path: '/specials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GolfShopRoute = GolfShopRouteImport.update({
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRoute
   '/functions': typeof FunctionsRoute
   '/golf-shop': typeof GolfShopRoute
+  '/membership': typeof MembershipRoute
   '/specials': typeof SpecialsRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreRoute
   '/functions': typeof FunctionsRoute
   '/golf-shop': typeof GolfShopRoute
+  '/membership': typeof MembershipRoute
   '/specials': typeof SpecialsRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRoute
   '/functions': typeof FunctionsRoute
   '/golf-shop': typeof GolfShopRoute
+  '/membership': typeof MembershipRoute
   '/specials': typeof SpecialsRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/functions'
     | '/golf-shop'
+    | '/membership'
     | '/specials'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/functions'
     | '/golf-shop'
+    | '/membership'
     | '/specials'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/functions'
     | '/golf-shop'
+    | '/membership'
     | '/specials'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRoute
   FunctionsRoute: typeof FunctionsRoute
   GolfShopRoute: typeof GolfShopRoute
+  MembershipRoute: typeof MembershipRoute
   SpecialsRoute: typeof SpecialsRoute
 }
 
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/specials'
       fullPath: '/specials'
       preLoaderRoute: typeof SpecialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/golf-shop': {
@@ -182,8 +202,19 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRoute,
   FunctionsRoute: FunctionsRoute,
   GolfShopRoute: GolfShopRoute,
+  MembershipRoute: MembershipRoute,
   SpecialsRoute: SpecialsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

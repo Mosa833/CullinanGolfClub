@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Facebook, Instagram } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PageHero } from "./about";
@@ -41,8 +42,12 @@ function Contact() {
           </dl>
 
           <div className="mt-8 flex gap-3">
-            <a href="https://www.facebook.com/possiblythebest9holerinSA/" target="_blank" rel="noreferrer" className="h-11 w-11 grid place-items-center rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition">f</a>
-            <a href="https://www.instagram.com/cullinangolfclub2016/" target="_blank" rel="noreferrer" className="h-11 w-11 grid place-items-center rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition">ig</a>
+            <a href="https://www.facebook.com/possiblythebest9holerinSA/" target="_blank" rel="noreferrer" aria-label="Facebook" className="h-11 w-11 grid place-items-center rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition">
+              <Facebook className="h-5 w-5" />
+            </a>
+            <a href="https://www.instagram.com/cullinangolfclub2016/" target="_blank" rel="noreferrer" aria-label="Instagram" className="h-11 w-11 grid place-items-center rounded-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground transition">
+              <Instagram className="h-5 w-5" />
+            </a>
           </div>
         </div>
 

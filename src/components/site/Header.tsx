@@ -8,6 +8,7 @@ const NAV = [
   { label: "Functions", to: "/functions" },
   { label: "Golf Shop", to: "/golf-shop" },
   { label: "Explore Cullinan", to: "/explore" },
+  { label: "Membership", to: "/membership" },
   { label: "Contact", to: "/contact" },
 ] as const;
 

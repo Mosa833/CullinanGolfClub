@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { BookingDialog } from "@/components/site/BookingDialog";
 import { PageHero } from "./about";
-import { IMG, MAIL } from "@/lib/site-images";
+import { IMG } from "@/lib/site-images";
 
 export const Route = createFileRoute("/functions")({
   head: () => ({
@@ -50,26 +51,26 @@ function Functions() {
 
       <section className="bg-primary text-primary-foreground py-24">
         <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-8">
-          <a href={MAIL("Golf Days")} className="group relative overflow-hidden aspect-[5/3] block">
+          <div className="group relative overflow-hidden aspect-[5/3] block">
             <img src={IMG.golfDays} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/95 to-transparent" />
             <div className="relative h-full flex flex-col justify-end p-8">
               <p className="text-xs uppercase tracking-[0.3em] text-white/70 mb-2">For the corporate crowd</p>
               <h3 className="font-display text-4xl text-white">Golf Days</h3>
               <p className="text-white/80 mt-3 max-w-md">Tailored shotgun starts, branding on the tees, prize-giving on the lawn. We handle the day, you take the credit.</p>
-              <span className="mt-5 text-xs uppercase tracking-[0.25em] text-white border-b border-white/40 inline-block w-fit pb-1">Book now →</span>
+              <BookingDialog triggerLabel="Book now →" defaultBookingType="Golf Day Package" options={["Golf Day Package", "18-Hole Golf Round", "Private Function"]} />
             </div>
-          </a>
-          <a href={MAIL("Special Occassions")} className="group relative overflow-hidden aspect-[5/3] block">
+          </div>
+          <div className="group relative overflow-hidden aspect-[5/3] block">
             <img src={IMG.occasions} alt="" className="absolute inset-0 h-full w-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/95 to-transparent" />
             <div className="relative h-full flex flex-col justify-end p-8">
               <p className="text-xs uppercase tracking-[0.3em] text-white/70 mb-2">Birthdays, weddings, year-ends</p>
               <h3 className="font-display text-4xl text-white">Special Occasions</h3>
               <p className="text-white/80 mt-3 max-w-md">A relaxed venue with a view of the 9th. Tell us the moment, we'll set the table.</p>
-              <span className="mt-5 text-xs uppercase tracking-[0.25em] text-white border-b border-white/40 inline-block w-fit pb-1">Book now →</span>
+              <BookingDialog triggerLabel="Book now →" defaultBookingType="Private Function" options={["Private Function", "Golf Day Package", "Sunday Special"]} />
             </div>
-          </a>
+          </div>
         </div>
       </section>
 

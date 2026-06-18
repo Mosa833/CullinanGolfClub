@@ -3,6 +3,9 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PageHero } from "./about";
 import { IMG } from "@/lib/site-images";
+import premierHotelImg from "../../images/premier hotel.png";
+import iLoveCullinanImg from "../../images/i love cullinan.webp";
+import mineTourImg from "../../images/cullinan-diamond-mine-underground-tour-steward-travel-4.jpg";
 
 export const Route = createFileRoute("/explore")({
   head: () => ({
@@ -21,18 +24,21 @@ const LINKS = [
     d: "Stay over in the heart of the historic Main Street precinct, minutes from the first tee.",
     href: "http://cullinanpremierhotel.co.za/",
     n: "01",
+    image: premierHotelImg,
   },
   {
     t: "I Love Cullinan",
     d: "The community Facebook page — events, markets, news and what's happening this weekend.",
     href: "http://www.facebook.com/ilovecullinan/",
     n: "02",
+    image: iLoveCullinanImg,
   },
   {
     t: "Cullinan Mine Tour",
     d: "Descend into the legendary mine that produced the world's largest rough diamond. Guided tours daily.",
     href: "http://www.cullinan-tours.co.za/",
     n: "03",
+    image: mineTourImg,
   },
 ];
 
@@ -48,13 +54,28 @@ function Explore() {
         <p className="mt-6 text-muted-foreground max-w-2xl mx-auto">From the historic Premier Diamond Mine to Victorian cottages, art galleries, country pubs and quirky markets — make a weekend of it.</p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 pb-28 space-y-4">
+      <section className="mx-auto max-w-7xl px-6 pb-28 space-y-5">
         {LINKS.map(l => (
-          <a key={l.t} href={l.href} target="_blank" rel="noreferrer" className="group grid md:grid-cols-12 gap-6 items-center border-t border-border py-10 hover:bg-primary hover:text-primary-foreground transition-colors px-4 md:px-8">
-            <span className="md:col-span-1 font-display text-3xl text-primary group-hover:text-white/60">{l.n}</span>
-            <h3 className="md:col-span-4 font-display text-3xl md:text-4xl text-primary group-hover:text-white">{l.t}</h3>
-            <p className="md:col-span-6 text-muted-foreground group-hover:text-white/85 leading-relaxed">{l.d}</p>
-            <span className="md:col-span-1 text-right text-2xl group-hover:translate-x-2 transition-transform">→</span>
+          <a
+            key={l.t}
+            href={l.href}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative block overflow-hidden rounded-3xl border border-border"
+          >
+            <div
+              className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+              style={{ backgroundImage: `linear-gradient(90deg, rgba(11,22,16,0.88) 0%, rgba(11,22,16,0.58) 42%, rgba(11,22,16,0.18) 100%), url(${l.image})` }}
+            />
+            <div className="relative grid min-h-[320px] gap-6 p-8 md:grid-cols-12 md:items-end md:p-10">
+              <span className="md:col-span-1 font-display text-3xl text-white/60">{l.n}</span>
+              <div className="md:col-span-7">
+                <p className="text-[11px] uppercase tracking-[0.3em] text-white/65">Featured spot</p>
+                <h3 className="mt-2 font-display text-3xl md:text-5xl text-white">{l.t}</h3>
+              </div>
+              <p className="md:col-span-3 md:justify-self-end max-w-md text-sm leading-relaxed text-white/80">{l.d}</p>
+              <span className="md:col-span-1 text-right text-3xl text-white transition-transform duration-300 group-hover:translate-x-2">→</span>
+            </div>
           </a>
         ))}
       </section>

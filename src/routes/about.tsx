@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { IMG } from "@/lib/site-images";
+import historyImage from "../../images/history cullinan.webp";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -39,6 +40,28 @@ function About() {
               <p className="text-sm text-white/70 mt-3 max-w-[18ch]">{l}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 py-28">
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+          <div className="relative overflow-hidden rounded-3xl min-h-[520px]">
+            <img src={historyImage} alt="Historic Cullinan golf club scene" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+            <div className="relative flex h-full items-end p-8">
+              <span className="rounded-full bg-white/10 px-4 py-2 text-xs uppercase tracking-[0.3em] text-white/80 backdrop-blur-sm">Since 1905</span>
+            </div>
+          </div>
+          <div className="flex flex-col justify-center rounded-3xl border border-border bg-card p-8 md:p-10">
+            <p className="text-xs uppercase tracking-[0.3em] text-primary/60">Steeped in History</p>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted-foreground">
+              <p>One day in 1905 a group of Premier mine employees got together to form the Premier Mine Golf Club.</p>
+              <p>The area chosen would certainly have been the general area of the present day Cullinan Golf Course.</p>
+              <p>Mr William McHardy was the first President and Mr A.F. Pack the Captain and the club champ in 1907.</p>
+              <p>As early as 1954 it was recorded that the course was the best 9-hole layout in the country and Bradley Type greens were planted.</p>
+              <p>In 1969 it was decided that the course needed redesigning and a letter was sent out to Bob Grimsdell and Wilkes, asking them to look at the course. They recommended that the greens and the fairway on 5, 7 & 8 be re-positioned. Much of the course design remains whilst some necessary modifications and aesthetic revamps have been made.</p>
+            </div>
+          </div>
         </div>
       </section>
 

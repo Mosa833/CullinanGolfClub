@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { BookingDialog } from "@/components/site/BookingDialog";
 import { PageHero } from "./about";
-import { IMG, MAIL } from "@/lib/site-images";
+import { IMG } from "@/lib/site-images";
 
 export const Route = createFileRoute("/specials")({
   head: () => ({
@@ -68,7 +69,7 @@ function Specials() {
               </div>
               <p className="mt-6 text-muted-foreground leading-relaxed">{o.desc}</p>
               <p className="mt-4 text-[11px] uppercase tracking-widest text-muted-foreground">Affiliated members</p>
-              <a href={MAIL(o.subject)} className="mt-8 inline-block rounded-full bg-primary text-primary-foreground px-8 py-3 text-xs uppercase tracking-[0.25em] hover:bg-primary/90">Book Now</a>
+              <BookingDialog triggerLabel="Book Now" defaultBookingType={o.title} options={[o.title, "18-Hole Golf Round", "Golf Day Package", "Private Function"]} />
             </div>
           </article>
         ))}
