@@ -211,7 +211,7 @@ function Membership() {
       <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="grid gap-6 lg:grid-cols-[1fr_0.8fr]">
           <div className="relative overflow-hidden rounded-3xl min-h-[340px]">
-            <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80" alt="Golf cart on the course" className="absolute inset-0 h-full w-full object-cover" />
+            <img src="images\golf cart.webp" alt="Golf cart on the course" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/75 to-black/20" />
             <div className="relative flex h-full items-end p-8 text-white">
               <div>
